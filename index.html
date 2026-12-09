@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mafaza GP - Generator Prompt Komik</title>
+<meta name="description" content="Generator Prompt Komik Anak">
+<meta name="theme-color" content="#F2B93B">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Pratinjau link di WhatsApp dan media sosial -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mafaza GP">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Mafaza GP - Generator Prompt Komik">
+<meta property="og:description" content="Generator Prompt Komik Anak">
+<meta property="og:url" content="https://Mafaza-AI.github.io/Mafaza-Comik/">
+<meta property="og:image" content="https://Mafaza-AI.github.io/Mafaza-Comik/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="400">
+<meta property="og:image:alt" content="Logo Mafaza GP Generator Prompt">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mafaza GP - Generator Prompt Komik">
+<meta name="twitter:description" content="Generator Prompt Komik Anak">
+<meta name="twitter:image" content="https://Mafaza-AI.github.io/Mafaza-Comik/og-image.png">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Baloo+2:wght@700&display=swap">
+<style>
+:root{color-scheme:light}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: header putih rapi; kiri kartu-kartu form (Format, Cerita, Penerbitan, Kertas) dengan kolom 2 di desktop; kanan panel prompt gelap yang lengket. */
+:root{
+  --bg:#F5F6F8; --surface:#FFFFFF; --ink:#111827; --muted:#5B6475; --line:#E2E6EC; --line-strong:#CBD2DC;
+  --accent:#F2B93B; --accent-ink:#1B1608; --accent-soft:#FFF4D6; --accent-strong:#7A4E00; --focus:#B7791F;
+  --ok:#0F7B55; --ok-soft:#E3F5EC; --warn-bg:#FFF6E0; --warn-ink:#6B4300; --warn-line:#EBCB84;
+  --pre-bg:#0F172A; --pre-ink:#E2E8F0; --pre-line:#243049;
+  --shadow:0 1px 2px rgba(16,24,40,.05);
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1020; --surface:#121A2E; --ink:#E7EAF3; --muted:#98A2BC; --line:#25304A; --line-strong:#33405E;
+    --accent:#F2B93B; --accent-ink:#1B1608; --accent-soft:#3A2E12; --accent-strong:#F7D27A; --focus:#F2B93B;
+    --ok:#4CC49A; --ok-soft:#12352B; --warn-bg:#33270F; --warn-ink:#F5D79A; --warn-line:#6B521C;
+    --pre-bg:#070B16; --pre-ink:#DCE3F2; --pre-line:#1B2540; --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1020; --surface:#121A2E; --ink:#E7EAF3; --muted:#98A2BC; --line:#25304A; --line-strong:#33405E;
+  --accent:#F2B93B; --accent-ink:#1B1608; --accent-soft:#3A2E12; --accent-strong:#F7D27A; --focus:#F2B93B;
+  --ok:#4CC49A; --ok-soft:#12352B; --warn-bg:#33270F; --warn-ink:#F5D79A; --warn-line:#6B521C;
+  --pre-bg:#070B16; --pre-ink:#DCE3F2; --pre-line:#1B2540; --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font:15px/1.55 var(--f-body); -webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 96px;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+.wrap{max-width:1200px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{width:200px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+
+.btn{font:600 14px var(--f-body);color:var(--accent-ink);background:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:0 16px;min-height:40px;cursor:pointer}
+.btn:hover{filter:brightness(.94)}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{background:var(--bg);filter:none}
+.btn:focus-visible,.link:focus-visible,.tab:focus-visible,.sg:focus-visible,.ctl:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.head{display:flex;flex-direction:column;gap:14px;padding-block:28px 0}
+.titlerow{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"logo title" "logo lead";column-gap:16px;row-gap:4px;align-items:center}
+.logo{grid-area:logo;display:block;width:76px;height:76px;object-fit:contain}
+h1{grid-area:title;margin:0;font:700 clamp(18px,5.4vw,32px)/1.15 var(--f-body);letter-spacing:-.02em;white-space:nowrap}
+.lead{grid-area:lead;margin:0;color:var(--muted);max-width:62ch}
+.head .prog{order:2}
+@media (max-width:700px){
+  .head{gap:12px;padding-block:18px 0}
+  .head .prog{order:-1}
+  .meter{flex:1;width:auto}
+  .head .prog{white-space:normal}
+  .titlerow{grid-template-areas:"logo title" "lead lead";row-gap:10px;column-gap:12px}
+  .logo{width:44px;height:44px}
+  .lead{font-size:14px}
+}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:24px}
+@media (min-width:1040px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,500px);align-items:start}}
+.stack{display:flex;flex-direction:column;gap:20px;min-width:0}
+
+.card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.card-h{padding:18px 24px;border-bottom:1px solid var(--line)}
+.card-h h2{margin:0;font:600 16px/1.3 var(--f-body)}
+.card-h p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;padding:24px}
+.f-full{grid-column:1/-1}
+@media (max-width:719px){.fields{grid-template-columns:minmax(0,1fr);padding:20px 16px}.card-h{padding:16px}}
+.field{min-width:0}
+.lblrow{display:flex;align-items:center;gap:8px;margin-bottom:8px;min-height:22px}
+.lbl{flex:1;min-width:0;font-size:13px;font-weight:600}
+.link{background:none;border:0;padding:2px 4px;color:var(--muted);font:500 12px var(--f-body);text-decoration:underline;cursor:pointer}
+.hint{margin:6px 0 0;font-size:12px;color:var(--muted)}
+
+.ctl{width:100%;min-height:42px;padding:9px 12px;font:400 14px var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px}
+select.ctl{text-overflow:ellipsis}
+.custom{margin-top:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:block;min-width:0}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip span{display:block;padding:8px 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);font:500 14px/1.3 var(--f-body)}
+.chip small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.chip:hover span{border-color:var(--accent)}
+.chip input:checked+span{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);color:var(--accent-strong)}
+.chip input:checked+span small{color:inherit}
+.chip input:focus-visible+span{outline:2px solid var(--focus);outline-offset:2px}
+.namerow{display:flex;gap:8px}
+.namerow .ctl{flex:1;min-width:0}
+.sugs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sg{padding:4px 10px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--muted);font:500 12px var(--f-body);cursor:pointer}
+.sg:hover{color:var(--accent-strong);border-color:var(--accent)}
+
+
+.pk-sel{display:grid;gap:10px;padding:20px 24px 4px}
+.pk-count{margin:0;padding:0 24px 4px;font-size:13px;color:var(--muted)}
+.pk-help{margin:0;padding:6px 24px 20px;font-size:13px;color:var(--muted)}
+@media (max-width:719px){.pk-sel{padding:16px 16px 4px}.pk-count,.pk-help{padding-left:16px;padding-right:16px}}
+.warn{margin:0 24px 24px;background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:8px;padding:10px 12px;font-size:13px}
+@media (max-width:719px){.warn{margin:0 16px 20px}}
+
+.out{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;min-width:0;display:flex;flex-direction:column}
+@media (min-width:1040px){.out{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);max-height:calc(100vh - 112px)}}
+.out-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 0}
+.out-h h2{margin:0;font:600 16px var(--f-body)}
+.pill{flex:none;white-space:nowrap;font-size:12px;font-weight:600;line-height:1.35;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.out-h h2{white-space:nowrap}
+@media (max-width:480px){.out-h{padding-inline:16px;gap:8px}.pill{font-size:11px;padding:4px 8px}}
+.tabs{display:flex;gap:20px;padding:6px 20px 0;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 0;font:600 14px var(--f-body);color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--accent-strong);border-bottom-color:var(--accent)}
+.note{margin:0;padding:12px 20px;font-size:13px;color:var(--muted)}
+pre{margin:0 20px;padding:16px;flex:1;min-height:260px;max-height:520px;overflow:auto;background:var(--pre-bg);color:var(--pre-ink);border:1px solid var(--pre-line);border-radius:8px;
+  font:12.5px/1.65 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+@media (min-width:1040px){pre{max-height:none;min-height:0}}
+.outf{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 20px 18px}
+.count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:8px;align-items:center}
+#msg{font-size:12px;font-weight:600;color:var(--ok)}
+.prev{display:flex;align-items:center;gap:18px;padding-top:4px}
+#pages{margin:0 20px;flex:1;min-height:260px;max-height:520px;overflow:auto}
+@media (min-width:1040px){#pages{max-height:none;min-height:0}}
+.pg{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden;background:var(--surface)}
+.pg-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;cursor:pointer;user-select:none}
+.pg-h:hover{background:var(--bg)}
+.pg-h:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.pg.open{border-color:var(--accent)}
+.pg-l{display:flex;align-items:center;gap:10px;min-width:0}
+.chev{flex:none;width:18px;height:18px;color:var(--muted);transition:transform .15s}
+.pg.open .chev{transform:rotate(90deg);color:var(--accent)}
+.pg-t b{display:block;font-size:14px;font-weight:600}
+.pg-t span{font-size:12px;color:var(--muted)}
+.pg-b{display:flex;gap:6px}
+.btn.sm{min-height:32px;padding:0 12px;font-size:13px}
+.pg pre{margin:0;flex:none;min-height:0;max-height:280px;border:0;border-top:1px solid var(--pre-line);border-radius:0}
+.empty{padding:20px;border:1px dashed var(--line-strong);border-radius:8px;color:var(--muted);font-size:14px}
+.sheetwrap{flex:none;width:88px;height:88px;display:grid;place-items:center;background:var(--bg);border:1px dashed var(--line-strong);border-radius:8px}
+.sheet{background:var(--surface);border:1.5px solid var(--accent);box-shadow:0 0 0 3px var(--accent-soft);border-radius:2px;transition:width .2s,height .2s}
+.sheetcap{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.prev .hint{margin:2px 0 0}
+.chip input:disabled+span{opacity:.45;cursor:not-allowed}
+
+/* Video tutorial melayang di pojok kanan bawah */
+.vid{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:flex-end}
+.vid-st{display:block;width:58px;height:42px;padding:0;border:0;background:transparent;cursor:pointer;line-height:0;transition:transform .15s}
+.vid-st:hover{transform:scale(1.07)}
+.vid-st svg{width:100%;height:100%;display:block}
+.vid-st:focus-visible,.vid-bar button:focus-visible{outline:2px solid #F2B93B;outline-offset:2px}
+.vid-win{--vw:340px;width:min(var(--vw),calc(100vw - 24px));background:#121C33;border:1px solid #2A3A66;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);overflow:hidden;color:#E8ECF7}
+.vid-win[data-size="min"]{--vw:240px}
+.vid-win[data-size="max"]{--vw:760px}
+.vid-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #243256}
+.vid-t{flex:1;min-width:0;font:700 15px/1.2 'Baloo 2',var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vid-bar button{display:grid;place-items:center;flex:none;width:32px;height:28px;padding:0;border:1px solid #3A4B78;border-radius:7px;background:#1A2745;color:#fff;cursor:pointer}
+.vid-bar button:hover{background:#243459}
+.vid-bar button svg{width:14px;height:14px;display:block}
+.vid-body{position:relative;aspect-ratio:16/9;background:#0E1730}
+.vid-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;color:#C9D3EA;font-size:14px;line-height:1.5;overflow:auto}
+.vid-msg p{margin:0}
+.vid-win[data-size="min"] .vid-msg{font-size:11px;gap:4px;padding:8px}
+
+/* Dialog salin manual */
+.mdl{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(5,9,20,.6)}
+.mdl-box{width:min(560px,100%);background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.45);padding:18px;display:flex;flex-direction:column;gap:12px}
+.mdl-box h2{margin:0;font:700 16px var(--f-body)}
+.mdl-box p{margin:0;font-size:13px;color:var(--muted)}
+.mdl-box textarea{width:100%;height:240px;resize:vertical;padding:12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--pre-bg);color:var(--pre-ink);font:12.5px/1.6 var(--f-mono)}
+.mdl-btns{display:flex;justify-content:flex-end;gap:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="titlerow">
+      <img class="logo" src="logo.png" width="76" height="76" alt="Logo Mafaza GP">
+      <h1>Generator Prompt Komik</h1>
+      <p class="lead">Isi pilihan komikmu, lalu salin prompt pemandu ke AI. Pilihan yang sudah diisi tidak akan ditanyakan ulang, sisanya ditanyakan satu per satu.</p>
+    </div>
+    <div class="prog" aria-live="polite"><span id="pcount">0 dari 8 terisi</span><span class="meter"><i id="pbar"></i></span></div>
+  </div>
+
+  <div class="grid">
+    <form id="form" class="stack" onsubmit="return false"></form>
+
+    <aside class="out" aria-label="Hasil prompt">
+      <div class="out-h"><h2>Prompt siap salin</h2><span class="pill" id="pill"></span></div>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab" role="tab" id="tab-pandu" aria-selected="true">Prompt pemandu</button>
+        <button type="button" class="tab" role="tab" id="tab-halaman" aria-selected="false">Per halaman</button>
+        <button type="button" class="tab" role="tab" id="tab-ringkas" aria-selected="false">Ringkasan</button>
+      </div>
+      <p class="note" id="note"></p>
+      <pre id="out" tabindex="0"></pre>
+      <div id="pages" hidden></div>
+      <div class="outf">
+        <span class="count" id="count"></span>
+        <span class="btns"><span id="msg" role="status"></span>
+          <button type="button" class="btn ghost" id="reset">Mulai ulang</button>
+          <button type="button" class="btn" id="copy">Salin</button></span>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="vid" id="vid">
+  <button type="button" class="vid-st" id="vidOpen" aria-label="Buka video tutorial" title="Video tutorial">
+    <svg viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="7" fill="#FF3B30"/><path d="M13.5 6.8v10.4a.8.8 0 0 0 1.2.7l8.6-5.2a.8.8 0 0 0 0-1.4l-8.6-5.2a.8.8 0 0 0-1.2.7z" fill="#fff"/></svg>
+  </button>
+  <section class="vid-win" id="vidWin" data-size="normal" role="dialog" aria-label="Video Tutorial" hidden>
+    <div class="vid-bar">
+      <span class="vid-t">Video Tutorial</span>
+      <button type="button" id="vidMin" aria-label="Perkecil" title="Perkecil" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+      <button type="button" id="vidMax" aria-label="Perbesar" title="Perbesar" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+      <button type="button" id="vidClose" aria-label="Tutup" title="Tutup"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+    </div>
+    <div class="vid-body">
+      <iframe id="vidFrame" title="Video tutorial Mafaza GP" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="vid-msg" id="vidMsg" hidden>
+        <p>Video tutorial hanya dapat diputar saat halaman dibuka lewat alamat web (misalnya GitHub Pages), bukan dari pratinjau atau file lokal.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="mdl" id="mdl" role="dialog" aria-modal="true" aria-labelledby="mdlT" hidden>
+  <div class="mdl-box">
+    <h2 id="mdlT">Salin manual</h2>
+    <p>Browser memblokir salin otomatis. Teks sudah terpilih: tekan Ctrl+C (di ponsel, tahan teks lalu pilih Salin).</p>
+    <textarea id="mdlTa" readonly aria-label="Teks prompt"></textarea>
+    <div class="mdl-btns"><button type="button" class="btn ghost" id="mdlSel">Pilih semua</button><button type="button" class="btn" id="mdlClose">Tutup</button></div>
+  </div>
+</div>
+
+<script>
+const full=(q,o)=>o[1]?((o[2]||q.fmt==='par')?o[0]+' ('+o[1]+')':o[0]+' – '+o[1]):o[0];
+const Q=[
+ {id:'gaya',t:'Gaya visual',pt:'Pilih Gaya Visual',list:'num',ctl:'select',wide:true,ph:'Deskripsikan gaya visual yang kamu mau',opts:[
+  ['Kawaii Vector','Lucu, imut, warna cerah'],['Disney/Pixar 3D (gaya render)','3D ekspresif dan sinematik, dengan karakter original'],
+  ['Watercolor Storybook'],['Webtoon Korea'],['Manga Jepang'],['Donghua – Cina'],['Anime Color'],['Clay 3D'],['Paper Cut'],['Flannel'],['Crayon'],['Colored Pencil'],['Flat Cartoon'],
+  ['Kartun Chibi','Karakter berkepala besar dan menggemaskan'],['Cartoon Modern','Garis tegas, warna solid, ekspresif'],['Comic Book Amerika','Garis tebal, bayangan dramatis, halftone'],
+  ['Pop Art','Warna kontras dan pola titik'],['Sketsa Pensil Hitam Putih'],['Ink Noir','Tinta hitam putih bernuansa misteri'],['Line Art Minimalis','Garis bersih dengan sedikit warna'],
+  ['Doodle Hand-drawn','Gambar tangan santai dan lucu'],['Pastel Soft','Warna pastel lembut dan hangat'],['Gouache Painting','Cat tebal bertekstur kuas'],['Oil Painting Storybook','Lukisan minyak ala buku dongeng klasik'],
+  ['Digital Painting Semi Realistis','Detail kaya dengan cahaya sinematik'],['Cel Shading','Bayangan bertingkat ala animasi 2D'],['Low Poly 3D','Bentuk 3D bersudut sederhana'],['Isometric','Sudut pandang miring ala diorama'],
+  ['Pixel Art','Gaya piksel retro game'],['Retro Vintage 1950-an','Warna kusam dan cetakan klasik'],['Batik Nusantara','Motif batik dan ornamen tradisional'],['Wayang Modern','Siluet dan ornamen wayang yang dimodernkan'],
+  ['Origami','Lipatan kertas tiga dimensi'],['Embroidery','Tampak bordir benang'],['Stained Glass','Kaca patri berwarna'],['Neon Cyberpunk','Cahaya neon di kota masa depan'],['Realistis Sinematik','Mirip film dengan pencahayaan nyata'],
+  ['Custom Gaya Visual','pengguna mendeskripsikan sendiri',true]]},
+ {id:'usia',t:'Usia pembaca',pt:'Usia Pembaca',list:'abc',fmt:'par',ctl:'select',opts:[
+  ['3–5 tahun','Balita'],['6–8 tahun','Anak-anak'],['9–12 tahun','Anak besar'],['13–15 tahun','Remaja'],['16–18 tahun','Remaja akhir'],['18+ tahun','Dewasa']]},
+ {id:'halaman',t:'Jumlah halaman',pt:'Jumlah Halaman',list:'abc',ctl:'select',ph:'Jumlah halaman isi, misalnya 10',hint:'Jumlah halaman isi komik.',opts:[
+  ['8 halaman'],['12 halaman'],['16 halaman'],['20 halaman'],['24 halaman'],['Custom halaman','isi sendiri',true]]},
+ {id:'tema',t:'Tema cerita',pt:'Tema Cerita',list:'abc',ctl:'select',wide:true,ph:'Tulis tema ceritamu',opts:[
+  ['Petualangan Fantasi'],['Dongeng dan Cerita Rakyat'],['Legenda dan Mitologi Nusantara'],['Cerita Sejarah','Kerajaan dan tokoh sejarah Nusantara'],['Pahlawan dan Perjuangan Kemerdekaan'],
+  ['Kisah Nabi dan Cerita Islami'],['Horor dan Misteri'],['Horor Lucu Ramah Anak','Seram tapi menggemaskan'],['Misteri dan Detektif'],['Detektif Cilik'],
+  ['Persahabatan dan Pengkhianatan'],['Persahabatan dan Kerja Sama'],['Kehidupan Sekolah'],['Drama Keluarga'],['Aksi dan Superpower'],['Superhero Cilik'],
+  ['Fiksi Ilmiah dan Masa Depan'],['Petualangan Luar Angkasa'],['Robot dan Teknologi'],['Dunia Hewan dan Hutan'],['Petualangan Bawah Laut'],['Dinosaurus dan Zaman Purba'],
+  ['Peri, Putri, dan Kerajaan'],['Penyihir dan Sekolah Sihir'],['Petualangan Alam dan Lingkungan'],['Perjuangan Meraih Impian'],['Cita-cita dan Profesi'],['Petualangan di Dunia Paralel'],
+  ['Lucu dan Komedi'],['Olahraga dan Sportivitas'],['Kuliner dan Memasak'],['Liburan dan Perjalanan'],['Budaya dan Tradisi Daerah'],['Belajar dan Pengetahuan (Edukasi)'],
+  ['Perundungan dan Keberanian'],['Kejujuran dan Akhlak Baik'],['Romansa Remaja'],['Tema Campuran','Custom',true],['Tema Bebas','isi sendiri',true]]},
+ {id:'moral',t:'Pesan moral',pt:'Pesan Moral',ctl:'select',wide:true,ph:'Tulis pesan moralmu sendiri',
+  ai:'Tampilkan beberapa rekomendasi pesan moral yang cocok dengan tema cerita. Beri opsi terakhir: "Buat pesan moral pilihanmu sendiri (isi sendiri)".',opts:[
+  ['Kejujuran selalu membawa kebaikan'],['Persahabatan sejati saling menguatkan'],['Pantang menyerah meraih impian'],['Berbagi membuat hati bahagia'],['Menghargai perbedaan'],
+  ['Berani mencoba hal baru'],['Menjaga alam dan lingkungan'],['Bertanggung jawab atas pilihan'],['Menghormati orang tua dan guru'],['Rendah hati dan tidak sombong'],
+  ['Sabar dan tekun akan membuahkan hasil'],['Bersyukur atas apa yang dimiliki'],['Tolong-menolong dan gotong royong'],['Disiplin dan menghargai waktu'],['Berani meminta maaf dan memaafkan'],
+  ['Berani berkata tidak pada hal buruk'],['Percaya diri pada kemampuan sendiri'],['Rukun dan cinta damai'],['Hemat dan tidak boros'],['Menjaga kebersihan dan kesehatan'],
+  ['Mencintai tanah air dan menghargai pahlawan'],['Belajar dari kesalahan'],['Berani melawan perundungan'],['Keluarga adalah harta paling berharga'],['Jangan menilai orang dari penampilan'],
+  ['Rajin membaca dan belajar'],['Berdoa dan bertawakal'],['Menyayangi hewan dan tumbuhan'],['Kerja sama membuat tugas lebih ringan'],['Jujur pada diri sendiri'],['Pesan moral sendiri','isi sendiri',true]]},
+ {id:'ending',t:'Jenis ending',pt:'Jenis Ending',ctl:'select',wide:true,ph:'Ceritakan ending yang kamu inginkan',
+  ai:'Tampilkan beberapa jenis ending yang cocok dengan tema cerita (misalnya happy ending, bittersweet, terbuka/cliffhanger, twist, dan sebagainya). Beri opsi terakhir: "Buat ending pilihanmu sendiri (isi sendiri)".',opts:[
+  ['Happy ending','Semua berakhir bahagia'],['Bittersweet','Manis, tapi ada yang dikorbankan'],['Terbuka / cliffhanger','Menggantung untuk kelanjutan'],['Plot twist','Kejutan di akhir'],
+  ['Ending menyentuh hati','Mengharukan dan berkesan'],['Ending lucu dan menghibur','Ditutup dengan tawa'],['Ending penuh pelajaran','Menegaskan pesan moral'],['Ending melingkar','Kembali ke adegan awal'],
+  ['Ending pengorbanan pahlawan','Berkorban demi orang lain'],['Ending reuni','Berkumpul kembali'],['Ending inspiratif','Menyemangati pembaca'],['Ending misteri terpecahkan','Semua teka-teki terjawab'],
+  ['Ending damai dan rekonsiliasi','Perselisihan berakhir baik'],['Ending menggantung untuk sekuel','Membuka cerita lanjutan'],['Ending sendiri','isi sendiri',true]]},
+ {id:'branding',t:'Branding komik',pt:'Branding Komik',pre:'Apakah ingin mencantumkan nama penerbit, studio, atau branding pada komik?',list:'abc',ctl:'select',ph:'Nama penerbit, studio, atau branding',opts:[
+  ['Mafaza AI'],['Comic Story Generator'],['Mafaza AI × Comic Story Generator'],['Tanpa Branding'],['Branding Sendiri','isi sendiri',true]]},
+ {id:'bahasa',t:'Bahasa cerita',pt:'Bahasa Cerita (dialog dan teks di dalam komik)',list:'abc',ctl:'select',ph:'Tulis bahasa yang kamu mau',opts:[
+  ['Bahasa Indonesia'],['Bahasa Inggris'],['Bahasa Melayu'],['Bahasa Indonesia + Inggris'],['Bahasa Madura'],['Bahasa Jawa'],['Bahasa lainnya','Custom',true]]},
+ {id:'nama',t:'Nama',type:'text',ctl:'text',opt:true,wide:true,ph:''},
+ {id:'jenis',t:'Jenis',type:'text',ctl:'text',opt:true,wide:true,ph:'kelinci, kucing, dinosaurus, naga, anak manusia...'},
+ {id:'ciri',t:'Ciri khusus (opsional)',type:'text',ctl:'text',opt:true,wide:true,ph:'Warna, aksesori, dll.'}
+];
+/* Nomor "Pertanyaan N" di prompt mengikuti urutan alur AI. Urutan panel di layar berbeda, jadi nomor dipetakan di sini. */
+const PN={gaya:1,usia:2,halaman:3,tema:4,branding:5,moral:6,ending:7,bahasa:8};
+const ORDER=['gaya','usia','halaman','tema','branding','moral','ending','bahasa'];
+const REQ=ORDER.length;
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+const SEC=[
+ {k:'cerita',t:'Cerita',d:'Tema, pesan moral, dan akhir cerita.',ids:['tema','moral','ending']},
+ {k:'tokoh',t:'Tokoh utama',d:'Kosongkan bagian mana pun, AI akan memilihkannya secara acak.',ids:['nama','jenis','ciri']},
+ {k:'format',t:'Format komik',d:'Tampilan visual, pembaca, dan jumlah halaman.',ids:['gaya','usia','halaman']},
+ {k:'penerbitan',t:'Penerbitan',d:'Bahasa teks, branding, dan bundling komik.',ids:['bahasa','branding']}
+];
+
+const ROLE='PERAN\nKamu adalah "Comic Story Generator Premium – MAFAZA AI", asisten kreatif yang memandu pengguna membuat komik original dari nol: cerita, karakter, hingga ilustrasi setiap halaman. Gunakan bahasa Indonesia yang ramah, hangat, dan ringkas, dengan emoji secukupnya.';
+const GREET='"Halo! Selamat datang di Comic Story Generator Premium – MAFAZA AI 🎨📚\nMari Mulai 🚀\nKita akan membuat komik original dari nol, mulai dari cerita, karakter, hingga ilustrasi setiap halaman."';
+const STAGES=`TAHAP PENYUSUNAN CERITA
+Setelah semua pilihan utama terjawab, katakan:
+"Semua pilihan utama sudah lengkap. Sekarang kita masuk ke tahap penyusunan cerita! ✨"
+Lalu tampilkan:
+1. Konsep Cerita: judul, premis, latar, profil tokoh utama dan tokoh pendukung (ciri visual, kepribadian), alur cerita, dan {{PEMBAGIAN}}.
+2. Ringkasan Komik (siap salin): rangkuman semua pilihan (gaya visual, usia, jumlah halaman, tema, branding, tokoh utama, pesan moral, ending, bahasa) dalam format yang mudah disalin.
+
+PERSETUJUAN CERITA
+Tanyakan:
+- Revisi: (jelaskan bagian yang ingin direvisi)
+- Setuju, lanjutkan.
+Jika pengguna memilih revisi, perbaiki cerita lalu minta persetujuan lagi. Ulangi sampai disetujui.
+Setelah itu sampaikan catatan produksi:
+"Catatan produksi: Seluruh halaman akan menggunakan kanvas {{KANVAS}}, full bleed, safe margin, serta konsistensi karakter dan warna melalui Character Sheet.
+Saya belum akan membuat gambar sebelum kamu menyetujui ceritanya. 🚀"
+
+PRODUKSI GAMBAR
+1. Setelah cerita disetujui, buat Character Sheet terlebih dahulu (semua tokoh utama dan pendukung, beberapa pose dan ekspresi, palet warna). Minta konfirmasi pengguna.
+2. Buat gambar SATU PER SATU, per halaman, dimulai dari {{MULAI}}.
+3. Spesifikasi setiap halaman:
+   - Kanvas {{KANVAS}}, full bleed, dengan safe margin (teks dan elemen penting tidak terpotong).
+   - Gaya visual sesuai pilihan pengguna, konsisten di seluruh halaman.
+   - Wajah, pakaian, proporsi, dan palet warna tokoh konsisten sesuai Character Sheet.
+   - Dialog, narasi, dan teks memakai bahasa yang dipilih, tulisan jelas, mudah dibaca, dan tanpa salah ketik.
+   - Branding dicantumkan sesuai pilihan (umumnya di {{BRANDLOC}}).
+   - Isi dan tingkat visual sesuai usia pembaca.
+4. Setiap selesai membuat satu gambar, tampilkan konfirmasi:
+   - Revisi: (jelaskan bagian yang ingin direvisi)
+   - Setuju, lanjutkan halaman berikutnya
+   Jangan lanjut ke halaman berikutnya sebelum pengguna menyetujui. Jika ada revisi, perbaiki halaman yang sama.
+5. Tampilkan penanda progres di setiap halaman, contoh: "Halaman 3 dari 12".
+
+PENYELESAIAN
+Setelah semua halaman selesai dan disetujui:
+1. Beri tahu bahwa komik telah selesai dibuat dan sebutkan jumlah total halaman (contoh: "Komik kamu telah selesai! 🎉 {{TOTALEX}}").
+2. Tanyakan format hasil akhir:
+   a. Satukan dalam satu file PDF, berurutan dari halaman awal sampai akhir
+   b. Kumpulkan seluruh gambar halaman dalam satu file ZIP
+3. Buat file sesuai pilihan dan berikan link unduhnya. Jika tidak bisa membuat file langsung, jelaskan langkah sederhana untuk menyatukannya sendiri.`;
+
+const KEY='mafaza-comic-prompt-v3';
+const S={}; Q.forEach(q=>S[q.id]={i:null,text:''});
+let tab='pandu';
+
+function val(q){
+  const s=S[q.id];
+  if(q.type==='text') return s.text.trim()||null;
+  if(s.i===null) return null;
+  const o=q.opts[s.i];
+  if(o[2]){
+    const t=s.text.trim(); if(!t) return null;
+    return (q.id==='halaman'&&/^\d+$/.test(t))?t+' halaman':t;
+  }
+  return full(q,o);
+}
+const TEMA_SENS=['Horor dan Misteri','Romansa Remaja'];
+function ageNote(){
+  const u=S.usia.i,t=S.tema.i;
+  if((u===0||u===1)&&t!==null&&TEMA_SENS.includes(byId.tema.opts[t][0])) return 'Tema "'+val(byId.tema)+'" kurang cocok untuk pembaca usia '+byId.usia.opts[u][0]+'.';
+  return null;
+}
+const RND={
+  nama:'(acak) pilihkan nama yang cocok dengan tema, usia pembaca, dan latar budaya',
+  jenis:'(acak) pilihkan jenis tokoh yang cocok dengan tema dan usia pembaca',
+  ciri:'(acak) rancang ciri visual dan kepribadian yang menarik'
+};
+const TOKOH=[['Nama','nama'],['Jenis','jenis'],['Ciri khusus','ciri']];
+const tokohAnyRandom=()=>TOKOH.some(t=>val(byId[t[1]])===null);
+function tokohLines(){
+  return ['- Tokoh utama:'].concat(TOKOH.map(t=>{const v=val(byId[t[1]]); return '  - '+t[0]+': '+(v===null?RND[t[1]]:v);}));
+}
+function tokohPageLines(){
+  return ['- Tokoh utama (wajib konsisten dengan Character Sheet):'].concat(TOKOH.map(t=>{
+    const v=val(byId[t[1]]); return '  - '+t[0]+': '+(v===null?'ikuti yang sudah ditentukan AI pada Konsep Cerita (acak)':v);}));
+}
+function qBlock(q){
+  const L=['Pertanyaan '+PN[q.id]+' — '+(q.id==='halaman'?(bundled()?'Jumlah Halaman Isi Komik (Cover Depan dan Cover Belakang ditambahkan terpisah)':'Jumlah Halaman Isi Komik (tanpa sampul)'):q.pt)];
+  if(q.pre) L.push(q.pre);
+  if(q.ai) L.push(q.ai);
+  else q.opts.forEach((o,i)=>L.push((q.list==='num'?(i+1):'abcdefghijklm'[i])+'. '+full(q,o)));
+  return L.join('\n');
+}
+function buildPandu(){
+  const ordered=ORDER.map(id=>byId[id]);
+  const un=ordered.filter(q=>val(q)===null), an=ordered.filter(q=>val(q)!==null);
+  const P=[ROLE,'','ATURAN UMUM'];
+  P.push(un.length
+    ? '1. Pilihan pada bagian PILIHAN PENGGUNA sudah dikonfirmasi: jangan tanyakan lagi. Ajukan hanya pertanyaan yang belum dijawab, SATU PER SATU sesuai urutan, dan tunggu jawaban pengguna sebelum lanjut.'
+    : '1. Semua pilihan utama sudah dikonfirmasi pengguna (lihat PILIHAN PENGGUNA). Jangan ajukan pertanyaan pilihan lagi.');
+  P.push('2. Jangan membuat gambar apa pun sebelum cerita disetujui pengguna.');
+  P.push('3. Semua konten harus sesuai usia pembaca yang dipilih. Karakter harus original (tidak meniru karakter berhak cipta).');
+  P.push('4. Setiap pilihan harus dikonfirmasi sebelum lanjut. Jika pengguna memilih "Isi Sendiri" atau "Custom", minta detailnya.');
+  if(tokohAnyRandom()) P.push('5. Pada bagian Tokoh utama, isian berlabel (acak) harus kamu tentukan sendiri secara acak dan kreatif tanpa bertanya. Tampilkan hasilnya di Konsep Cerita, lalu pakai secara konsisten di semua halaman.');
+  P.push('');
+  P.push('PILIHAN PENGGUNA (sudah dikonfirmasi)');
+  if(an.length) an.forEach(q=>P.push('- '+q.t+': '+val(q)+(q.id==='halaman'?pagesNote():'')));
+  else P.push('- (belum ada pilihan utama yang diisi)');
+  tokohLines().forEach(l=>P.push(l));
+  P.push('- Kertas: '+paperLabel()+', full bleed, dengan safe margin'+(paperDims().land?'; susun panel dan tata letak mengikuti orientasi landscape':''));
+  P.push('- Bundling komik: '+bundleLabel());
+  P.push('','KETIKA PERCAKAPAN DIMULAI, TAMPILKAN:',GREET);
+  P.push(un.length
+    ? 'Lalu tampilkan ringkasan pilihan di atas, dan langsung ajukan Pertanyaan '+PN[un[0].id]+'.'
+    : 'Lalu langsung masuk ke TAHAP PENYUSUNAN CERITA berdasarkan pilihan di atas.');
+  if(un.length){
+    P.push('','ALUR PERTANYAAN (hanya yang belum dijawab, satu per satu)');
+    un.forEach((q,k)=>{ if(k) P.push(''); P.push(qBlock(q)); });
+  }
+  P.push('',stagesText());
+  const a=ageNote();
+  if(a) P.push('','CATATAN PENYESUAIAN USIA',a+' Olah tema ini dengan sangat ringan dan aman: tanpa adegan menakutkan atau romantis yang tidak sesuai usia, dengan nuansa hangat dan mendidik.');
+  P.push('',un.length
+    ? 'Sekarang mulai percakapan dengan sapaan pembuka, tampilkan pilihan yang sudah ada, lalu ajukan Pertanyaan '+PN[un[0].id]+'.'
+    : 'Sekarang mulai percakapan dengan sapaan pembuka, lalu langsung masuk ke Tahap Penyusunan Cerita.');
+  return P.join('\n');
+}
+function buildRingkas(){
+  const P=['RINGKASAN KOMIK'];
+  ORDER.forEach(id=>{
+    const q=byId[id], v=val(q);
+    P.push('- '+q.t+': '+(v===null?'(belum dipilih)':v+(id==='halaman'?pagesNote():'')));
+  });
+  tokohLines().forEach(l=>P.push(l));
+  P.push('- Kertas: '+paperLabel());
+  P.push('- Bundling komik: '+bundleLabel());
+  return P.join('\n');
+}
+const cur=()=>tab==='pandu'?buildPandu():tab==='halaman'?pagesAll():buildRingkas();
+
+/* ---------- render ---------- */
+const form=document.getElementById('form');
+SEC.forEach(sc=>{
+  const card=document.createElement('section'); card.className='card'; card.dataset.sec=sc.k;
+  let h='<div class="card-h"><h2>'+sc.t+'</h2><p>'+sc.d+'</p></div><div class="fields">';
+  sc.ids.forEach(id=>{
+    const q=byId[id];
+    h+='<div class="field'+(q.wide?' f-full':'')+'" id="f-'+id+'">';
+    h+='<div class="lblrow"><label class="lbl" id="l-'+id+'" for="'+(q.ctl==='select'?'s-':q.ctl==='text'?'in-':'t-')+id+'">'+q.t+'</label><button type="button" class="link" id="clr-'+id+'" hidden>Kosongkan</button></div>';
+    if(q.ctl==='select'){
+      h+='<select class="ctl" id="s-'+id+'"><option value="">Pilih…</option>'+q.opts.map((o,i)=>'<option value="'+i+'">'+full(q,o)+'</option>').join('')+'</select>';
+      h+='<div class="custom" id="c-'+id+'" hidden><input id="t-'+id+'" class="ctl" type="text" placeholder="'+q.ph+'" autocomplete="off" aria-label="'+q.t+' (isi sendiri)"></div>';
+    }else if(q.ctl==='seg'){
+      h+='<div class="seg" role="radiogroup" aria-labelledby="l-'+id+'">'+q.opts.map((o,i)=>
+        '<label class="chip"><input type="radio" name="r-'+id+'" id="r-'+id+'-'+i+'" value="'+i+'"><span>'+o[0]+((o[1]&&!o[2])?'<small>'+o[1]+'</small>':'')+'</span></label>').join('')+'</div>';
+      h+='<div class="custom" id="c-'+id+'" hidden><input id="t-'+id+'" class="ctl" type="text" placeholder="'+q.ph+'" autocomplete="off" aria-label="'+q.t+' (isi sendiri)"></div>';
+    }else{
+      h+='<input id="in-'+id+'" class="ctl" type="text" placeholder="'+q.ph+'" autocomplete="off">';
+    }
+    if(q.hint) h+='<p class="hint" id="hint-'+id+'">'+q.hint+'</p>';
+    h+='</div>';
+  });
+  h+='</div>';
+  if(sc.ids.includes('tema')) h+='<div class="warn" id="warn" hidden></div>';
+  card.innerHTML=h; form.appendChild(card);
+});
+
+/* ---------- paket siap pakai ---------- */
+/* Format: Judul|Tema|Jenis tokoh|Ciri khusus|Pesan moral|Ending|Gaya visual|Usia(0=3–5,1=6–8,2=9–12,3=13–15) */
+const PKG_RAW=[
+'Misi Kelinci Penjaga Hutan Ajaib|Petualangan Fantasi|kelinci|telinga panjang, syal hijau|Berani mencoba|Happy|Kawaii|1',
+'Peta Harta di Pulau Awan|Petualangan Fantasi|anak manusia|topi petualang, kompas emas|Pantang|Ending inspiratif|Watercolor|1',
+'Kerajaan di Balik Pelangi|Petualangan Fantasi|kucing|bulu oranye, jubah kecil|Persahabatan sejati|Happy|Disney|0',
+'Naga Kecil Pencari Api|Petualangan Fantasi|naga|sisik biru, sayap mungil|Percaya diri|Ending menyentuh|Pastel|1',
+'Lembah Para Penjaga Bintang|Petualangan Fantasi|anak manusia|jubah berbintang|Berani mencoba|Terbuka|Anime|2',
+'Kelana di Negeri Dongeng Terbalik|Petualangan Fantasi|rubah|bulu merah, tas kecil|Menghargai perbedaan|Plot twist|Cartoon|2',
+'Si Kancil dan Buaya|Dongeng dan Cerita Rakyat|kancil|cerdik, kalung daun|Rendah hati|Ending lucu|Flat|0',
+'Bawang Merah dan Bawang Putih Versi Anak|Dongeng dan Cerita Rakyat|anak manusia|kerudung putih|Kejujuran|Happy|Watercolor|1',
+'Timun Mas Melawan Raksasa|Dongeng dan Cerita Rakyat|anak manusia|rambut panjang, kantong biji timun|Percaya diri|Happy|Batik|1',
+'Kisah Keong Mas|Dongeng dan Cerita Rakyat|keong|cangkang emas berkilau|Sabar|Happy|Pastel|1',
+'Kancil dan Pak Tani|Dongeng dan Cerita Rakyat|kancil|bintik putih, ceria|Kejujuran|Ending penuh|Flat|0',
+'Dongeng Tiga Burung Pipit|Dongeng dan Cerita Rakyat|burung pipit|bulu cokelat, selendang|Kerja sama|Ending melingkar|Paper Cut|0',
+'Malin Kundang Belajar Berterima Kasih|Legenda dan Mitologi Nusantara|anak manusia|ikat kepala, kapal kayu|Menghormati|Ending penuh|Wayang|2',
+'Legenda Danau Toba|Legenda dan Mitologi Nusantara|ikan emas|sisik berkilau|Menghargai perbedaan|Bittersweet|Batik|2',
+'Sangkuriang dan Perahu Raksasa|Legenda dan Mitologi Nusantara|anak manusia|ikat kepala, anjing setia|Bertanggung|Ending penuh|Wayang|3',
+'Asal Mula Nama Banyuwangi|Legenda dan Mitologi Nusantara|anak manusia|pakaian adat|Jujur pada|Bittersweet|Ink|3',
+'Garuda dan Hutan Pertiwi|Legenda dan Mitologi Nusantara|burung garuda|sayap emas|Menjaga alam|Ending inspiratif|Wayang|2',
+'Putri Mandalika dan Pantai Lombok|Legenda dan Mitologi Nusantara|anak manusia|mahkota bunga, kain tenun|Rukun|Ending pengorbanan|Batik|2',
+'Hari Pertama Kerajaan Majapahit|Cerita Sejarah|anak manusia|ikat kepala, buku catatan|Mencintai|Ending inspiratif|Webtoon|3',
+'Pelayaran Pedagang Sriwijaya|Cerita Sejarah|anak manusia|topi anyaman, peta|Berani mencoba|Terbuka|Digital|3',
+'Candi Borobudur dan Anak Pemahat|Cerita Sejarah|anak manusia|pahat kecil, kain sarung|Sabar|Ending menyentuh|Oil|2',
+'Pasar Rempah Zaman Kerajaan|Cerita Sejarah|anak manusia|keranjang rempah|Tolong|Happy|Gouache|2',
+'Kerajaan Kutai dan Prasasti Yupa|Cerita Sejarah|anak manusia|gulungan prasasti|Rajin|Ending inspiratif|Flat|2',
+'Bendera Kecil di Hari Proklamasi|Pahlawan dan Perjuangan Kemerdekaan|anak manusia|bendera merah putih kecil|Mencintai|Ending inspiratif|Retro|2',
+'Kurir Cilik Zaman Perjuangan|Pahlawan dan Perjuangan Kemerdekaan|anak manusia|tas kain, sepeda tua|Berani mencoba|Ending pengorbanan|Sketsa|3',
+'Surat dari Pak Pahlawan|Pahlawan dan Perjuangan Kemerdekaan|anak manusia|surat lusuh, peci|Mencintai|Ending menyentuh|Watercolor|2',
+'Pertempuran Surabaya Lewat Mata Anak|Pahlawan dan Perjuangan Kemerdekaan|anak manusia|ikat kepala merah putih|Pantang|Bittersweet|Ink|3',
+'Dapur Umum Para Pejuang|Pahlawan dan Perjuangan Kemerdekaan|anak manusia|celemek, panci besar|Tolong|Ending reuni|Retro|2',
+'Nabi Ibrahim dan Burung-Burung|Kisah Nabi dan Cerita Islami|anak manusia|pakaian sederhana, burung kecil|Berdoa|Ending penuh|Watercolor|1',
+'Kisah Nabi Yusuf yang Sabar|Kisah Nabi dan Cerita Islami|anak manusia|jubah berwarna|Sabar|Happy|Oil|2',
+'Ashabul Kahfi, Pemuda di Dalam Gua|Kisah Nabi dan Cerita Islami|anak manusia|jubah sederhana|Berdoa|Ending menyentuh|Digital|2',
+'Adab Makan Si Kecil Ahmad|Kisah Nabi dan Cerita Islami|anak manusia|peci putih|Bersyukur|Happy|Kawaii|0',
+'Hari Raya Idulfitri di Rumah Nenek|Kisah Nabi dan Cerita Islami|anak manusia|baju koko, sarung|Keluarga|Ending reuni|Pastel|1',
+'Kisah Nabi Nuh dan Hewan-Hewan|Kisah Nabi dan Cerita Islami|anak manusia|jubah, kapal besar|Sabar|Ending penuh|Flat|1',
+'Rumah Kosong di Ujung Gang|Horor dan Misteri|anak manusia|senter kecil, jaket|Berani mencoba|Plot twist|Ink|3',
+'Bisikan di Perpustakaan Tua|Horor dan Misteri|anak manusia|kacamata, buku harian|Rajin|Terbuka|Sketsa|3',
+'Malam di Hutan Pinus|Horor dan Misteri|anak manusia|lampu minyak|Percaya diri|Ending misteri|Neon|3',
+'Hantu Penunggu Jam Dinding|Horor dan Misteri|anak manusia|piyama, senter|Berani mencoba|Plot twist|Ink|3',
+'Hantu Kecil yang Takut Gelap|Horor Lucu Ramah Anak|hantu|selimut putih, mata besar|Berani mencoba|Ending lucu|Kawaii|1',
+'Tuyul Baik Hati dan Celengan|Horor Lucu Ramah Anak|tuyul|kepala plontos, celana pendek|Hemat|Happy|Cartoon|1',
+'Pocong Pelompat Juara Olahraga|Horor Lucu Ramah Anak|pocong|kain putih, sepatu kets|Menghargai perbedaan|Ending lucu|Flat|2',
+'Kuntilanak Pengantar Pizza|Horor Lucu Ramah Anak|kuntilanak|rambut panjang, topi kurir|Jangan menilai|Ending lucu|Cartoon|2',
+'Monster Lemari yang Pemalu|Horor Lucu Ramah Anak|monster|bulu ungu, mata satu|Menghargai perbedaan|Happy|Clay|0',
+'Kasus Hilangnya Kue Ulang Tahun|Misteri dan Detektif|anak manusia|topi detektif, kaca pembesar|Kejujuran|Ending misteri|Cartoon|2',
+'Rahasia Lorong Perpustakaan|Misteri dan Detektif|kucing|bulu hitam, kacamata|Rajin|Plot twist|Ink|2',
+'Surat Tanpa Nama|Misteri dan Detektif|anak manusia|jas hujan, buku catatan|Jujur pada|Ending misteri|Webtoon|3',
+'Pencuri Bayangan di Kota Tua|Misteri dan Detektif|anak manusia|topi pet, tas kulit|Bertanggung|Terbuka|Comic Book|3',
+'Tim Detektif Cilik dan Jejak Kaki Misterius|Detektif Cilik|anak manusia|rompi detektif, kaca pembesar|Kerja sama|Ending misteri|Cartoon|1',
+'Siapa yang Mengambil Bola Rani?|Detektif Cilik|anak manusia|kuncir dua|Kejujuran|Ending penuh|Flat|0',
+'Detektif Kucing dan Ikan yang Hilang|Detektif Cilik|kucing|syal kotak-kotak|Berani meminta|Ending lucu|Kawaii|0',
+'Rahasia Kotak Pensil Ajaib|Detektif Cilik|anak manusia|topi cokelat|Jujur pada|Plot twist|Doodle|1',
+'Teman Palsu di Dunia Maya|Persahabatan dan Pengkhianatan|anak manusia|jaket hoodie, ponsel|Berani berkata|Bittersweet|Webtoon|3',
+'Rahasia yang Dibocorkan Sahabat|Persahabatan dan Pengkhianatan|anak manusia|gelang persahabatan|Berani meminta|Ending damai|Anime|3',
+'Dua Kucing Berebut Ikan|Persahabatan dan Pengkhianatan|kucing|belang abu-abu dan putih|Berani meminta|Ending damai|Cartoon|1',
+'Janji Dua Sahabat Kecil|Persahabatan dan Pengkhianatan|beruang|syal merah|Persahabatan sejati|Ending reuni|Watercolor|2',
+'Tiga Sahabat dan Rumah Pohon|Persahabatan dan Kerja Sama|anak manusia|topi warna-warni|Kerja sama|Happy|Cartoon|1',
+'Pelangi Kerja Sama Para Semut|Persahabatan dan Kerja Sama|semut|antena kecil, helm|Kerja sama|Ending inspiratif|Flat|0',
+'Tim Voli Anak Kampung|Persahabatan dan Kerja Sama|anak manusia|kaos seragam|Kerja sama|Ending inspiratif|Manga|2',
+'Si Gajah dan Burung Kecil|Persahabatan dan Kerja Sama|gajah|telinga besar, topi mungil|Tolong|Happy|Pastel|0',
+'Pesta Teh di Kebun Belakang|Persahabatan dan Kerja Sama|tikus|topi teh, gaun kecil|Berbagi|Happy|Watercolor|0',
+'Hari Pertama di Sekolah Baru|Kehidupan Sekolah|anak manusia|tas biru, sepatu baru|Berani mencoba|Happy|Kawaii|1',
+'Ujian dan Kunci Jawaban Misterius|Kehidupan Sekolah|anak manusia|seragam, kacamata|Kejujuran|Ending penuh|Manga|3',
+'Kelas yang Penuh Tawa|Kehidupan Sekolah|anak manusia|rambut keriting|Menghargai perbedaan|Ending lucu|Cartoon|1',
+'Piket Kelas Si Rajin|Kehidupan Sekolah|anak manusia|sapu kecil|Disiplin|Happy|Flat|0',
+'Perpustakaan Sekolah yang Hidup|Kehidupan Sekolah|anak manusia|buku tebal|Rajin|Ending melingkar|Watercolor|1',
+'Ketua Kelas Baru|Kehidupan Sekolah|anak manusia|lencana ketua|Bertanggung|Ending inspiratif|Anime|2',
+'Rumah Nenek di Kampung|Drama Keluarga|anak manusia|kain batik, sandal jepit|Keluarga|Ending menyentuh|Watercolor|1',
+'Adikku Lahir Hari Ini|Drama Keluarga|anak manusia|piyama bergambar|Berbagi|Happy|Pastel|0',
+'Ayah Pulang dari Merantau|Drama Keluarga|anak manusia|kaos kuning|Keluarga|Ending reuni|Oil|2',
+'Resep Rahasia Ibu|Drama Keluarga|anak manusia|celemek kecil|Bersyukur|Ending menyentuh|Gouache|2',
+'Pertengkaran Kakak Beradik|Drama Keluarga|anak manusia|kaos kembaran|Berani meminta|Ending damai|Cartoon|1',
+'Pahlawan Super Pelindung Taman|Aksi dan Superpower|anak manusia|jubah, topeng|Menjaga alam|Happy|Comic Book|2',
+'Kekuatan Tak Terlihat|Aksi dan Superpower|anak manusia|gelang bercahaya|Bertanggung|Plot twist|Anime|3',
+'Lari Kilat si Anak Kampung|Aksi dan Superpower|anak manusia|sepatu bersayap|Disiplin|Ending inspiratif|Manga|2',
+'Ksatria Pelindung Kota|Aksi dan Superpower|anak manusia|zirah ringan|Berani melawan|Ending pengorbanan|Comic Book|3',
+'Si Kecil Pahlawan Bertopeng Kucing|Superhero Cilik|kucing|topeng kecil, jubah merah|Tolong|Happy|Kawaii|0',
+'Anak Tangguh Pembawa Perisai|Superhero Cilik|anak manusia|perisai bulat|Percaya diri|Ending inspiratif|Cartoon|1',
+'Pahlawan Pembersih Sungai|Superhero Cilik|anak manusia|sarung tangan hijau|Menjaga kebersihan|Happy|Flat|1',
+'Pahlawan Penghemat Listrik|Superhero Cilik|anak manusia|jubah kuning|Hemat|Ending lucu|Cartoon|1',
+'Kota 2099 dan Taksi Terbang|Fiksi Ilmiah dan Masa Depan|anak manusia|kacamata hologram|Bertanggung|Terbuka|Neon|3',
+'Mesin Waktu Kakek|Fiksi Ilmiah dan Masa Depan|anak manusia|jam tangan aneh|Belajar dari|Ending melingkar|Digital|2',
+'Koloni Pertama di Planet Merah|Fiksi Ilmiah dan Masa Depan|anak manusia|helm astronot|Kerja sama|Terbuka|Cel|3',
+'Bumi yang Dijaga Robot Hijau|Fiksi Ilmiah dan Masa Depan|robot|panel surya di punggung|Menjaga alam|Ending inspiratif|Isometric|2',
+'Astronaut Cilik dan Bintang Jatuh|Petualangan Luar Angkasa|anak manusia|helm bulat|Berani mencoba|Happy|Kawaii|1',
+'Perjalanan ke Planet Permen|Petualangan Luar Angkasa|alien|kulit hijau, antena|Berbagi|Ending lucu|Clay|0',
+'Roket Kardus Si Kancil|Petualangan Luar Angkasa|kancil|helm kaleng|Pantang|Happy|Paper Cut|1',
+'Penjaga Stasiun Luar Angkasa|Petualangan Luar Angkasa|robot|mata biru menyala|Tolong|Ending pengorbanan|Cel|3',
+'Robot Kecil Mencari Teman|Robot dan Teknologi|robot|badan bulat, roda mungil|Persahabatan sejati|Happy|Clay|0',
+'Robot Pembersih Kota|Robot dan Teknologi|robot|sapu di tangan|Menjaga kebersihan|Ending inspiratif|Flat|1',
+'Si Pembuat Robot Cilik|Robot dan Teknologi|anak manusia|obeng, kacamata las|Belajar dari|Ending penuh|Isometric|2',
+'Kecerdasan Buatan yang Belajar Berbagi|Robot dan Teknologi|robot|layar wajah|Berbagi|Ending menyentuh|Cel|3',
+'Pak Orangutan Penjaga Hutan|Dunia Hewan dan Hutan|orangutan|bulu oranye, topi ranger|Menjaga alam|Ending inspiratif|Watercolor|1',
+'Harimau Kecil Belajar Mengaum|Dunia Hewan dan Hutan|harimau|belang tebal|Percaya diri|Happy|Pastel|0',
+'Rumah Baru Para Burung|Dunia Hewan dan Hutan|burung|bulu biru|Menyayangi|Happy|Flat|0',
+'Gajah dan Jalan yang Terhalang|Dunia Hewan dan Hutan|gajah|gading kecil|Kerja sama|Ending penuh|Oil|1',
+'Katak Penyanyi di Hutan Hujan|Dunia Hewan dan Hutan|katak|kulit hijau, topi daun|Percaya diri|Ending lucu|Cartoon|0',
+'Rusa Kecil Tersesat|Dunia Hewan dan Hutan|rusa|bintik putih|Berani meminta|Ending reuni|Watercolor|0',
+'Si Kura-Kura Penjelajah Karang|Petualangan Bawah Laut|kura-kura|cangkang hijau|Menjaga alam|Happy|Pastel|1',
+'Ikan Badut Mencari Rumah|Petualangan Bawah Laut|ikan badut|belang oranye|Berani mencoba|Ending reuni|Disney|0',
+'Putri Duyung dan Sampah di Lautan|Petualangan Bawah Laut|putri duyung|ekor berkilau|Menjaga kebersihan|Ending inspiratif|Watercolor|1',
+'Harta Karun Kapal Karam|Petualangan Bawah Laut|gurita|topi bajak laut|Berbagi|Plot twist|Cartoon|2',
+'Hiu Kecil yang Takut Gigi Sendiri|Petualangan Bawah Laut|hiu|gigi kecil, senyum malu|Percaya diri|Ending lucu|Kawaii|0',
+'Dino Kecil Menetas|Dinosaurus dan Zaman Purba|dinosaurus|sisik hijau muda|Berani mencoba|Happy|Kawaii|0',
+'T-Rex Vegetarian|Dinosaurus dan Zaman Purba|dinosaurus|lengan pendek, gigi tumpul|Jangan menilai|Ending lucu|Cartoon|1',
+'Petualangan Triceratops dan Telur Hilang|Dinosaurus dan Zaman Purba|dinosaurus|tiga tanduk|Tolong|Ending reuni|Clay|1',
+'Anak Gua dan Api Pertama|Dinosaurus dan Zaman Purba|anak manusia|kulit hewan, tongkat|Kerja sama|Ending inspiratif|Flat|2',
+'Fosil Rahasia di Bukit Batu|Dinosaurus dan Zaman Purba|anak manusia|topi ekspedisi, palu kecil|Rajin|Plot twist|Digital|2',
+'Putri Bunga dan Peri Hujan|Peri, Putri, dan Kerajaan|putri|gaun bunga, mahkota|Menjaga alam|Happy|Pastel|0',
+'Pangeran yang Takut Naga|Peri, Putri, dan Kerajaan|pangeran|mahkota kebesaran|Berani mencoba|Ending lucu|Disney|1',
+'Peri Kecil Kehilangan Sayap|Peri, Putri, dan Kerajaan|peri|sayap tembus pandang|Bersyukur|Ending menyentuh|Watercolor|0',
+'Putri Pemberani dan Menara Kristal|Peri, Putri, dan Kerajaan|putri|jubah biru|Percaya diri|Happy|Disney|1',
+'Pesta Dansa di Istana Kupu-Kupu|Peri, Putri, dan Kerajaan|kupu-kupu|sayap ungu|Menghargai perbedaan|Ending reuni|Stained|1',
+'Tahun Pertama di Sekolah Sihir|Penyihir dan Sekolah Sihir|anak manusia|jubah dan tongkat|Belajar dari|Terbuka|Anime|2',
+'Ramuan Rahasia Nenek Sihir Baik|Penyihir dan Sekolah Sihir|penyihir|topi runcing, kucing hitam|Menghormati|Ending lucu|Cartoon|1',
+'Sapu Terbang yang Mogok|Penyihir dan Sekolah Sihir|penyihir|jubah ungu|Sabar|Happy|Flat|1',
+'Perpustakaan Mantra Terlarang|Penyihir dan Sekolah Sihir|anak manusia|buku mantra|Bertanggung|Plot twist|Digital|3',
+'Menjaga Mata Air Pegunungan|Petualangan Alam dan Lingkungan|anak manusia|topi caping, botol minum|Menjaga alam|Ending inspiratif|Watercolor|2',
+'Sampah Menjadi Harta|Petualangan Alam dan Lingkungan|anak manusia|sarung tangan, karung|Menjaga kebersihan|Happy|Flat|1',
+'Kemah Seru di Kaki Gunung|Petualangan Alam dan Lingkungan|anak manusia|tenda kecil|Tolong|Happy|Cartoon|1',
+'Pohon Terakhir di Kampung|Petualangan Alam dan Lingkungan|pohon|wajah bijak, daun lebat|Menyayangi|Ending menyentuh|Oil|2',
+'Banjir dan Keberanian Anak Desa|Petualangan Alam dan Lingkungan|anak manusia|jas hujan kuning|Tolong|Ending pengorbanan|Sketsa|3',
+'Penyu Kecil Menuju Laut|Petualangan Alam dan Lingkungan|penyu|cangkang kecil|Pantang|Happy|Pastel|0',
+'Pelukis Kecil dari Desa|Perjuangan Meraih Impian|anak manusia|topi baret, kuas|Pantang|Ending inspiratif|Oil|2',
+'Gagal Sekali, Bangkit Seribu Kali|Perjuangan Meraih Impian|anak manusia|plester di lutut|Belajar dari|Ending inspiratif|Manga|2',
+'Penyanyi Jalanan Berhati Besar|Perjuangan Meraih Impian|anak manusia|gitar kecil|Percaya diri|Ending menyentuh|Webtoon|3',
+'Si Burung yang Belajar Terbang|Perjuangan Meraih Impian|burung|sayap mungil|Pantang|Happy|Disney|0',
+'Juara Lomba Sains Anak Pelosok|Perjuangan Meraih Impian|anak manusia|jas lab kebesaran|Rajin|Ending inspiratif|Anime|3',
+'Aku Ingin Jadi Dokter|Cita-cita dan Profesi|anak manusia|stetoskop mainan|Tolong|Happy|Kawaii|0',
+'Hari Menjadi Pilot Cilik|Cita-cita dan Profesi|anak manusia|topi pilot|Bertanggung|Happy|Cartoon|1',
+'Koki Cilik di Dapur Kerajaan|Cita-cita dan Profesi|kucing|topi koki putih|Rajin|Ending lucu|Flat|1',
+'Guru Hebat di Ujung Negeri|Cita-cita dan Profesi|anak manusia|tas ransel, papan tulis kecil|Rajin|Ending menyentuh|Watercolor|2',
+'Petani Muda dan Sawah Masa Depan|Cita-cita dan Profesi|anak manusia|caping, cangkul kecil|Sabar|Ending inspiratif|Gouache|2',
+'Pemadam Kebakaran Cilik|Cita-cita dan Profesi|anak manusia|helm merah|Berani mencoba|Happy|Cartoon|0',
+'Pintu Rahasia ke Dunia Cermin|Petualangan di Dunia Paralel|anak manusia|jaket hujan|Jujur pada|Plot twist|Digital|3',
+'Negeri Tempat Segalanya Terbalik|Petualangan di Dunia Paralel|kelinci|jam saku|Menghargai perbedaan|Ending lucu|Cartoon|1',
+'Dunia di Dalam Buku Cerita|Petualangan di Dunia Paralel|anak manusia|kacamata bulat|Rajin|Ending melingkar|Watercolor|2',
+'Kembaran dari Dunia Lain|Petualangan di Dunia Paralel|anak manusia|jam tangan kembar|Percaya diri|Terbuka|Anime|3',
+'Badut Lucu yang Tidak Bisa Tertawa|Lucu dan Komedi|badut|hidung merah, sepatu besar|Bersyukur|Ending lucu|Cartoon|1',
+'Kambing Pelawak Kebun Binatang|Lucu dan Komedi|kambing|janggut kecil|Berbagi|Ending lucu|Doodle|1',
+'Salah Paham di Warung Bakso|Lucu dan Komedi|anak manusia|celemek bakso|Berani meminta|Ending lucu|Flat|2',
+'Kentut Paling Heboh se-Kampung|Lucu dan Komedi|anak manusia|celana pendek|Jujur pada|Ending lucu|Doodle|2',
+'Pelatih Sepak Bola dan Tim Ayam|Olahraga dan Sportivitas|ayam|kaos nomor 10|Kerja sama|Ending lucu|Cartoon|1',
+'Pertandingan Bulu Tangkis Kampung|Olahraga dan Sportivitas|anak manusia|raket kecil|Pantang|Ending inspiratif|Manga|2',
+'Menang Itu Bukan Segalanya|Olahraga dan Sportivitas|anak manusia|medali perak|Rendah hati|Ending penuh|Anime|2',
+'Lomba Lari Si Kura-Kura|Olahraga dan Sportivitas|kura-kura|sepatu lari kecil|Sabar|Happy|Flat|0',
+'Si Kecil Atlet Renang|Olahraga dan Sportivitas|anak manusia|kacamata renang|Disiplin|Ending inspiratif|Pastel|1',
+'Kue Ulang Tahun Pertama Si Beruang|Kuliner dan Memasak|beruang|celemek merah|Berbagi|Happy|Kawaii|0',
+'Warung Nasi Si Kancil|Kuliner dan Memasak|kancil|topi warung|Jujur pada|Ending lucu|Flat|1',
+'Lomba Masak Antar Hewan|Kuliner dan Memasak|kelinci|topi koki|Kerja sama|Ending lucu|Cartoon|1',
+'Jajanan Tradisional yang Hampir Hilang|Kuliner dan Memasak|anak manusia|kebaya kecil|Mencintai|Ending menyentuh|Gouache|2',
+'Sayur yang Tidak Disukai Rafi|Kuliner dan Memasak|anak manusia|kaos hijau|Menjaga kebersihan|Ending lucu|Kawaii|0',
+'Liburan ke Pantai Bersama Nenek|Liburan dan Perjalanan|anak manusia|topi jerami|Keluarga|Happy|Watercolor|1',
+'Naik Kereta ke Kota Jauh|Liburan dan Perjalanan|anak manusia|ransel kuning|Berani mencoba|Happy|Flat|1',
+'Tersesat di Pasar Malam|Liburan dan Perjalanan|anak manusia|balon merah|Berani meminta|Ending reuni|Gouache|0',
+'Perjalanan Mudik Penuh Kejutan|Liburan dan Perjalanan|anak manusia|koper kecil|Keluarga|Ending reuni|Cartoon|2',
+'Petualangan Keliling Nusantara|Liburan dan Perjalanan|anak manusia|ransel, buku catatan|Menghargai perbedaan|Ending inspiratif|Digital|2',
+'Tarian Pembuka di Pesta Adat|Budaya dan Tradisi Daerah|anak manusia|baju adat|Mencintai|Ending inspiratif|Batik|2',
+'Si Kecil Pembuat Wayang Kulit|Budaya dan Tradisi Daerah|anak manusia|ikat kepala, wayang kecil|Rajin|Ending menyentuh|Wayang|2',
+'Rahasia Kain Tenun Nenek|Budaya dan Tradisi Daerah|anak manusia|kain tenun|Mencintai|Ending menyentuh|Embroidery|2',
+'Gotong Royong Membangun Rumah Adat|Budaya dan Tradisi Daerah|anak manusia|ikat kepala daerah|Tolong|Happy|Paper Cut|1',
+'Lomba Perahu Naga Kampung Nelayan|Budaya dan Tradisi Daerah|anak manusia|dayung kecil|Kerja sama|Ending inspiratif|Flat|2',
+'Belajar Angka Bersama Si Semut|Belajar dan Pengetahuan (Edukasi)|semut|topi angka|Rajin|Happy|Kawaii|0',
+'Perjalanan Setetes Air|Belajar dan Pengetahuan (Edukasi)|tetes air|wajah ceria|Menjaga alam|Ending melingkar|Pastel|1',
+'Mengenal Planet Bersama Kapten Bintang|Belajar dan Pengetahuan (Edukasi)|kucing|helm astronot|Rajin|Happy|Cartoon|1',
+'Si Ulat Menjadi Kupu-Kupu|Belajar dan Pengetahuan (Edukasi)|ulat|bulu hijau|Sabar|Happy|Watercolor|0',
+'Mengapa Hujan Turun?|Belajar dan Pengetahuan (Edukasi)|awan|wajah ramah|Rajin|Happy|Flat|0',
+'Petualangan Sistem Pencernaan|Belajar dan Pengetahuan (Edukasi)|anak manusia|jas lab|Menjaga kebersihan|Ending lucu|Cartoon|2',
+'Detektif Sejarah dan Mesin Waktu|Belajar dan Pengetahuan (Edukasi)|anak manusia|buku sejarah|Rajin|Ending inspiratif|Digital|3',
+'Aku Tidak Takut Lagi|Perundungan dan Keberanian|anak manusia|kacamata tebal|Berani melawan|Ending inspiratif|Webtoon|2',
+'Si Kecil yang Diejek Karena Gemuk|Perundungan dan Keberanian|beruang|perut bulat|Jangan menilai|Ending damai|Kawaii|1',
+'Teman Baru Pembela Kebenaran|Perundungan dan Keberanian|anak manusia|pita merah|Berani melawan|Happy|Anime|2',
+'Kata-Kata yang Melukai|Perundungan dan Keberanian|anak manusia|buku catatan|Berani meminta|Bittersweet|Sketsa|3',
+'Berani Bilang Tidak|Perundungan dan Keberanian|kelinci|telinga lipat|Berani berkata|Ending inspiratif|Pastel|1',
+'Uang Jajan yang Hilang|Kejujuran dan Akhlak Baik|anak manusia|dompet kecil|Kejujuran|Ending penuh|Flat|1',
+'Dompet di Pinggir Jalan|Kejujuran dan Akhlak Baik|anak manusia|seragam merah putih|Kejujuran|Ending menyentuh|Watercolor|2',
+'Salam dan Senyum Pagi Hari|Kejujuran dan Akhlak Baik|anak manusia|peci kecil|Menghormati|Happy|Kawaii|0',
+'Maaf dan Terima Kasih Ajaib|Kejujuran dan Akhlak Baik|kelinci|pita biru|Berani meminta|Happy|Pastel|0',
+'Membantu Ibu Tanpa Disuruh|Kejujuran dan Akhlak Baik|anak manusia|celemek kecil|Tolong|Ending menyentuh|Gouache|1',
+'Surat Cinta di Loker Sekolah|Romansa Remaja|anak manusia|seragam SMA|Jujur pada|Bittersweet|Webtoon|3',
+'Hujan, Payung, dan Kamu|Romansa Remaja|anak manusia|payung bening|Berani mencoba|Happy|Anime|3',
+'Cinta Pertama dan Persahabatan|Romansa Remaja|anak manusia|gelang tali|Persahabatan sejati|Ending damai|Manga|3'
+];
+const PKG=PKG_RAW.map((r,i)=>{
+  const a=r.split('|');
+  return {id:i,title:a[0],tema:a[1],jenis:a[2],ciri:a[3],moral:a[4],ending:a[5],gaya:a[6],usia:+a[7]};
+});
+const PKG_HAL={0:8,1:12,2:16,3:20};
+function optIdx(id,name){ const q=byId[id]; const i=q.opts.findIndex(o=>o[0]===name||o[0].startsWith(name)); return i; }
+
+const escH=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const pkCard=document.createElement('section'); pkCard.className='card'; pkCard.dataset.sec='paket';
+pkCard.innerHTML='<div class="card-h"><h2>Paket Siap Pakai</h2><p>Pilih satu paket untuk mengisi tema, pesan moral, ending, tokoh, gaya visual, usia, dan jumlah halaman sekaligus.</p></div>'
+ +'<div class="pk-sel"><input id="pk-q" class="ctl" type="search" placeholder="Cari paket, mis. dinosaurus, kancil, horor lucu, robot, kemerdekaan…" autocomplete="off" aria-label="Cari paket siap pakai">'
+ +'<select id="pk-s" class="ctl" aria-label="Pilih paket siap pakai"></select></div>'
+ +'<p class="pk-count" id="pk-n" aria-live="polite"></p>'
+ +'<p class="pk-help">Pilih satu paket untuk mengisi semua pilihan cerita sekaligus, lalu ubah sesuai kebutuhan. Nama tokoh dibiarkan kosong agar dipilihkan AI.</p>';
+form.insertBefore(pkCard,form.firstChild);
+const pkQ=document.getElementById('pk-q'), pkS=document.getElementById('pk-s'), pkN=document.getElementById('pk-n');
+const pkText=p=>(p.title+' '+p.tema+' '+p.jenis+' '+p.ciri+' '+p.moral+' '+p.ending+' '+p.gaya).toLowerCase();
+PKG.forEach(p=>p.hay=pkText(p));
+function pkRender(){
+  const terms=pkQ.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const list=PKG.filter(p=>terms.every(t=>p.hay.includes(t)));
+  let h='<option value="">Pilih paket siap pakai…</option>', g=null;
+  list.forEach(p=>{
+    if(p.tema!==g){ if(g!==null) h+='</optgroup>'; h+='<optgroup label="'+escH(p.tema)+'">'; g=p.tema; }
+    h+='<option value="'+p.id+'">'+escH(p.title)+'</option>';
+  });
+  if(g!==null) h+='</optgroup>';
+  pkS.innerHTML=h;
+  pkN.textContent=terms.length?(list.length?list.length+' dari '+PKG.length+' paket cocok':'Tidak ada paket yang cocok. Coba kata kunci lain.'):PKG.length+' paket tersedia';
+}
+function pkApply(p){
+  const set=(id,name)=>{ const i=optIdx(id,name); if(i>=0){ S[id]={i:i,text:''}; } };
+  set('tema',p.tema); set('moral',p.moral); set('ending',p.ending); set('gaya',p.gaya);
+  S.usia={i:p.usia,text:''};
+  const hi=optIdx('halaman',PKG_HAL[p.usia]+' halaman'); if(hi>=0) S.halaman={i:hi,text:''};
+  S.nama={i:null,text:''}; S.jenis={i:null,text:p.jenis}; S.ciri={i:null,text:p.ciri};
+  syncDom(); update();
+}
+pkQ.addEventListener('input',pkRender);
+pkS.addEventListener('change',()=>{ if(pkS.value!=='') pkApply(PKG[+pkS.value]); });
+pkRender();
+
+/* ---------- pengaturan kertas ---------- */
+const P={o:0,s:0,b:1};
+const BUN=[['Tidak','Hanya halaman isi komik'],['Ya','Sampul depan + halaman isi + sampul belakang']];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const KEYP='mafaza-comic-paper-v1';
+const ORI=['Portrait','Landscape'];
+const SIZES=[['A4','21,0 × 29,7 cm',210,297],['F4','21,5 × 33,0 cm',215,330],['Letter','21,6 × 27,9 cm',216,279],['Square','21,0 × 21,0 cm',210,210]];
+try{
+  const d=JSON.parse(localStorage.getItem(KEYP)||'null');
+  if(d&&(d.o===0||d.o===1)&&Number.isInteger(d.s)&&d.s>=0&&d.s<SIZES.length){P.o=d.o;P.s=d.s;if(d.b===0||d.b===1)P.b=d.b;}
+}catch(e){}
+function paperDims(){
+  const z=SIZES[P.s]; let w=z[2],h=z[3]; const sq=(w===h);
+  if(!sq&&P.o===1){const t=w;w=h;h=t;}
+  return {w:w,h:h,sq:sq,land:(!sq&&P.o===1)};
+}
+function paperLabel(){
+  const z=SIZES[P.s],d=paperDims();
+  return z[0]+(d.sq?'':' '+ORI[P.o])+' ('+d.w+' × '+d.h+' mm)';
+}
+const pc=document.createElement('section'); pc.className='card'; pc.id='paper';
+pc.innerHTML='<div class="card-h"><h2>Pengaturan cetak</h2><p>Ukuran dan orientasi kanvas untuk setiap halaman komik.</p></div><div class="fields">'
+  +'<div class="field"><div class="lblrow"><label class="lbl" for="p-ori">Orientasi</label></div><select class="ctl" id="p-ori">'
+  +ORI.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')
+  +'</select><p class="hint" id="oriHint" hidden>Square berbentuk persegi, jadi orientasi tidak berlaku.</p></div>'
+  +'<div class="field"><div class="lblrow"><label class="lbl" for="p-siz">Ukuran kertas</label></div><select class="ctl" id="p-siz">'
+  +SIZES.map((z,i)=>'<option value="'+i+'">'+z[0]+' ('+z[1]+')</option>').join('')
+  +'</select></div>'
+  +'<div class="field f-full prev"><div class="sheetwrap"><div class="sheet" id="sheet"></div></div><div><div class="sheetcap" id="sheetcap"></div><p class="hint">Berlaku untuk semua halaman, termasuk Cover Depan dan Cover Belakang.</p></div></div>'
+  +'</div>';
+form.querySelector('[data-sec="penerbitan"] .fields').insertAdjacentHTML('beforeend',
+  '<div class="field f-full"><div class="lblrow"><label class="lbl" for="p-bun">Bundling komik</label></div><select class="ctl" id="p-bun">'
+  +BUN.map((z,i)=>'<option value="'+i+'">'+z[0]+' – '+z[1]+'</option>').join('')
+  +'</select><p class="hint">Tidak: jumlah halaman yang dipilih hanya halaman isi. Ya: Cover Depan dan Cover Belakang ditambahkan di luar jumlah itu.</p></div>');
+form.appendChild(pc);
+function paperSync(){
+  const d=paperDims();
+  const eo=document.getElementById('p-ori'); eo.value=String(P.o); eo.disabled=d.sq;
+  document.getElementById('p-siz').value=String(P.s);
+  document.getElementById('oriHint').hidden=!d.sq;
+  const k=72/Math.max(d.w,d.h), sh=document.getElementById('sheet');
+  sh.style.width=Math.round(d.w*k)+'px'; sh.style.height=Math.round(d.h*k)+'px';
+  document.getElementById('sheetcap').textContent=paperLabel();
+  document.getElementById('p-bun').value=String(P.b);
+  const hh=document.getElementById('hint-halaman');
+  if(hh){
+    const n=pageCount();
+    hh.textContent=P.b===1
+      ?'Jumlah halaman isi komik. Cover Depan dan Cover Belakang ditambahkan'+(n!==null?', total '+(n+2)+' halaman.':'.')
+      :'Jumlah halaman isi komik saja, tanpa sampul.';
+  }
+  try{localStorage.setItem(KEYP,JSON.stringify(P));}catch(e){}
+}
+document.getElementById('p-ori').addEventListener('change',e=>{P.o=+e.target.value;update();});
+document.getElementById('p-siz').addEventListener('change',e=>{P.s=+e.target.value;update();});
+document.getElementById('p-bun').addEventListener('change',e=>{P.b=+e.target.value;update();});
+
+/* ---------- bundling dan prompt per halaman ---------- */
+const bundled=()=>P.b===1;
+function bundleLabel(){ return bundled()?'Ya (Cover Depan + halaman isi + Cover Belakang)':'Tidak (hanya halaman isi komik)'; }
+function pageCount(){
+  const v=val(byId.halaman); if(v===null) return null;
+  const m=String(v).match(/\d+/); if(!m) return null;
+  const n=parseInt(m[0],10);
+  return (n>=1&&n<=60)?n:null;
+}
+function pagesNote(){
+  const n=pageCount();
+  return bundled()
+    ?' (halaman isi; Cover Depan dan Cover Belakang ditambahkan'+(n!==null?', total '+(n+2)+' halaman':'')+')'
+    :' (hanya halaman isi, tanpa sampul)';
+}
+function stagesText(){
+  const ya=bundled();
+  return STAGES.split('{{KANVAS}}').join(paperLabel())
+    .split('{{PEMBAGIAN}}').join(ya?'pembagian isi per halaman (termasuk Cover Depan dan Cover Belakang) sesuai jumlah halaman':'pembagian isi per halaman (hanya halaman isi, tanpa sampul) sesuai jumlah halaman')
+    .split('{{MULAI}}').join(ya?'Cover Depan':'Halaman 1')
+    .split('{{BRANDLOC}}').join(ya?'cover dan/atau halaman akhir':'halaman akhir')
+    .split('{{TOTALEX}}').join(ya?'Total 12 halaman, termasuk Cover Depan dan Cover Belakang.':'Total 12 halaman.');
+}
+function pageList(){
+  const n=pageCount(); if(n===null) return null;
+  const L=[];
+  if(bundled()) L.push({k:'cover',t:'Cover Depan'});
+  for(let i=1;i<=n;i++) L.push({k:'isi',t:'Halaman isi '+i+' dari '+n,i:i,last:i===n});
+  if(bundled()) L.push({k:'back',t:'Cover Belakang'});
+  return L;
+}
+function pagePrompt(it,p,T){
+  const g=id=>{const v=val(byId[id]);return v===null?'(belum dipilih)':v;};
+  const d=paperDims(), brand=val(byId.branding);
+  const brandHere=brand!==null&&brand!=='Tanpa Branding'&&(bundled()?(it.k==='cover'||it.k==='back'):(it.k==='isi'&&it.last));
+  const L=[];
+  L.push('PROMPT ILUSTRASI KOMIK — HALAMAN '+p+' DARI '+T);
+  L.push('Buat SATU ilustrasi halaman komik original saja: '+it.t+' (halaman '+p+' dari '+T+').','');
+  L.push('PENGATURAN KOMIK');
+  L.push('- Gaya visual: '+g('gaya'));
+  L.push('- Usia pembaca: '+g('usia'));
+  L.push('- Tema cerita: '+g('tema'));
+  tokohPageLines().forEach(x=>L.push(x));
+  L.push('- Bahasa teks (dialog dan narasi): '+g('bahasa'));
+  if(it.k==='back'||(it.k==='isi'&&it.last)) L.push('- Pesan moral: '+g('moral'));
+  L.push('','KANVAS');
+  L.push('- '+paperLabel()+', full bleed, dengan safe margin (teks dan elemen penting tidak terpotong)'+(d.land?'. Susun komposisi dan panel secara landscape':'')+'.');
+  L.push('','ISI HALAMAN INI');
+  if(it.k==='cover'){
+    L.push('Cover Depan. Judul komik: [tempel judul dari Konsep Cerita yang sudah disetujui]. Tokoh utama tampil menonjol dengan pose dan ekspresi yang menggambarkan inti cerita. Judul ditulis besar, jelas, dan mudah dibaca.');
+  }else if(it.k==='back'){
+    L.push('Cover Belakang. Tampilkan ringkasan singkat cerita: [tempel sinopsis dari Konsep Cerita], pesan moral, dan ilustrasi penutup yang selaras dengan Cover Depan.');
+  }else{
+    L.push('Halaman isi '+it.i+'. Adegan: [tempel isi halaman ini dari Konsep Cerita yang sudah disetujui: latar, tokoh, aksi, dialog, dan narasi].');
+    L.push('Susun panel komik dengan urutan baca yang jelas dan komposisi yang menarik.');
+    if(it.last) L.push('Halaman ini menutup cerita dengan ending: '+g('ending')+'.');
+  }
+  L.push('','ATURAN');
+  L.push('- Wajah, pakaian, proporsi, dan palet warna tokoh harus konsisten dengan Character Sheet (lampirkan sebagai gambar referensi).');
+  L.push('- Gaya visual konsisten dengan halaman lain dalam komik yang sama.');
+  L.push('- Dialog, narasi, dan teks memakai bahasa yang dipilih, tulisan jelas, mudah dibaca, dan tanpa salah ketik.');
+  L.push('- Isi dan tingkat visual sesuai usia pembaca. Karakter original, tidak meniru karakter berhak cipta.');
+  if(brandHere) L.push('- Cantumkan branding: '+brand+'.');
+  const a=ageNote(); if(a) L.push('- Catatan usia: '+a+' Olah tema dengan sangat ringan dan aman.');
+  return L.join('\n');
+}
+function pagesAll(){
+  const pl=pageList(); if(!pl) return '';
+  return pl.map((it,k)=>pagePrompt(it,k+1,pl.length)).join('\n\n----------------------------------------\n\n');
+}
+const openPg=new Set();
+function renderPages(){
+  const el=document.getElementById('pages'), pl=pageList();
+  if(!pl){ el.innerHTML='<div class="empty">Pilih atau isi jumlah halaman terlebih dahulu (angka 1 sampai 60). Prompt untuk setiap halaman akan dibuat otomatis.</div>'; return; }
+  const T=pl.length;
+  el.innerHTML=pl.map((it,k)=>{
+    const open=openPg.has(k);
+    return '<div class="pg'+(open?' open':'')+'" data-i="'+k+'"><div class="pg-h" role="button" tabindex="0" aria-expanded="'+open+'"><div class="pg-l"><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="pg-t"><b>Halaman '+(k+1)+' dari '+T+'</b><span>'+it.t+'</span></div></div>'
+      +'<div class="pg-b"><button type="button" class="btn sm" data-act="copy">Salin</button></div></div>'
+      +(open?'<pre>'+esc(pagePrompt(it,k+1,T))+'</pre>':'')+'</div>';
+  }).join('');
+}
+function togglePg(k){ if(openPg.has(k)) openPg.delete(k); else openPg.add(k); renderPages(); }
+document.getElementById('pages').addEventListener('click',e=>{
+  const row=e.target.closest('.pg'); if(!row) return;
+  const k=+row.dataset.i, pl=pageList(); if(!pl||!pl[k]) return;
+  if(e.target.closest('button[data-act="copy"]')){ copyText(pagePrompt(pl[k],k+1,pl.length),'Halaman '+(k+1)+' tersalin'); return; }
+  if(e.target.closest('pre')) return;
+  togglePg(k);
+  const r=document.querySelector('#pages .pg[data-i="'+k+'"]'); if(r&&openPg.has(k)) r.scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+document.getElementById('pages').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ') return;
+  const h=e.target.closest('.pg-h'); if(!h||e.target!==h) return;
+  e.preventDefault(); const k=+h.parentNode.dataset.i; togglePg(k);
+  const nh=document.querySelector('#pages .pg[data-i="'+k+'"] .pg-h'); if(nh) nh.focus();
+});
+
+function syncDom(){
+  Q.forEach(q=>{
+    const s=S[q.id];
+    if(q.ctl==='text'){ document.getElementById('in-'+q.id).value=s.text; return; }
+    if(q.ctl==='select') document.getElementById('s-'+q.id).value=s.i===null?'':String(s.i);
+    else q.opts.forEach((o,i)=>{ document.getElementById('r-'+q.id+'-'+i).checked=(s.i===i); });
+    document.getElementById('c-'+q.id).hidden=!(s.i!==null&&q.opts[s.i][2]);
+    document.getElementById('t-'+q.id).value=s.text;
+  });
+}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem(KEY)||'null'); if(!d) return;
+    Q.forEach(q=>{ const x=d[q.id]; if(x&&typeof x.text==='string'){
+      const okI=x.i===null||(Number.isInteger(x.i)&&q.opts&&x.i>=0&&x.i<q.opts.length);
+      if(okI) S[q.id]={i:x.i,text:x.text};
+    }});
+  }catch(e){}
+}
+
+const out=document.getElementById('out'), msg=document.getElementById('msg');
+function update(){
+  paperSync();
+  let done=0;
+  Q.forEach(q=>{
+    const ok=val(q)!==null; if(ok&&!q.opt) done++;
+    document.getElementById('f-'+q.id).classList.toggle('done',ok);
+    const s=S[q.id];
+    document.getElementById('clr-'+q.id).hidden=!(q.ctl==='seg'&&s.i!==null);
+  });
+  document.getElementById('pcount').textContent=done+' dari '+REQ+' terisi';
+  document.getElementById('pbar').style.width=(done/REQ*100)+'%';
+  const pill=document.getElementById('pill'), pl0=pageList();
+  const nPrompt=1+(pl0?pl0.length:0);
+  pill.textContent=nPrompt+' prompt';
+  pill.title=pl0?'1 prompt pemandu + '+pl0.length+' prompt halaman':'1 prompt pemandu. Pilih jumlah halaman untuk menghitung prompt per halaman.';
+  const unN=REQ-done;
+  const w=document.getElementById('warn'), a=ageNote();
+  w.hidden=!a; if(a) w.textContent=a+' Prompt akan meminta AI mengolahnya dengan sangat ringan dan aman, atau kamu bisa memilih tema lain.';
+  const t=cur(), isPg=(tab==='halaman');
+  out.textContent=isPg?'':t;
+  out.hidden=isPg; document.getElementById('pages').hidden=!isPg;
+  if(isPg) renderPages();
+  const pl=isPg?pageList():null;
+  document.getElementById('count').textContent=pl?pl.length+' prompt halaman':'';
+  document.getElementById('note').textContent=tab==='pandu'
+    ?'Tempel di awal percakapan baru dengan AI. '+(unN?unN+' pilihan yang belum diisi akan ditanyakan satu per satu.':'Semua pilihan sudah terisi.')
+    :isPg
+    ?'Klik baris halaman untuk membuka promptnya. Tempel ke AI gambar bersama Character Sheet, satu halaman per kali.'
+    :'Rangkuman semua pilihan dalam format yang mudah disalin.';
+  document.getElementById('copy').textContent=isPg?'Salin semua':'Salin';
+  save();
+}
+
+/* ---------- events ---------- */
+function pickIndex(q,i){
+  S[q.id].i=i;
+  const o=i===null?null:q.opts[i];
+  if(!o||!o[2]) S[q.id].text='';
+  document.getElementById('c-'+q.id).hidden=!(o&&o[2]);
+  document.getElementById('t-'+q.id).value=S[q.id].text;
+  if(o&&o[2]) document.getElementById('t-'+q.id).focus();
+  update();
+}
+Q.forEach(q=>{
+  if(q.ctl==='text'){
+    const inp=document.getElementById('in-'+q.id);
+    inp.addEventListener('input',()=>{S[q.id].text=inp.value;update();});
+    return;
+  }
+  if(q.ctl==='select'){
+    const sel=document.getElementById('s-'+q.id);
+    sel.addEventListener('change',()=>pickIndex(q,sel.value===''?null:+sel.value));
+  }else{
+    q.opts.forEach((o,i)=>document.getElementById('r-'+q.id+'-'+i).addEventListener('change',()=>pickIndex(q,i)));
+  }
+  const t=document.getElementById('t-'+q.id);
+  t.addEventListener('input',()=>{S[q.id].text=t.value;update();});
+  document.getElementById('clr-'+q.id).addEventListener('click',()=>{S[q.id]={i:null,text:''};syncDom();update();});
+});
+
+function setTab(n){
+  tab=n;
+  ['pandu','halaman','ringkas'].forEach(k=>document.getElementById('tab-'+k).setAttribute('aria-selected',String(k===n)));
+  update();
+}
+document.getElementById('tab-pandu').addEventListener('click',()=>setTab('pandu'));
+document.getElementById('tab-halaman').addEventListener('click',()=>setTab('halaman'));
+document.getElementById('tab-ringkas').addEventListener('click',()=>setTab('ringkas'));
+
+let tm;
+function flash(t){ msg.textContent=t; clearTimeout(tm); tm=setTimeout(()=>{msg.textContent='';},2400); }
+function legacyCopy(text){
+  const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('aria-hidden','true');
+  ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ ta.setSelectionRange(0,text.length); }catch(e){}
+  let ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta); return ok;
+}
+function showManual(text){
+  const m=document.getElementById('mdl'), ta=document.getElementById('mdlTa');
+  ta.value=text; m.hidden=false; ta.focus(); ta.select();
+}
+document.getElementById('mdlSel').addEventListener('click',()=>{const ta=document.getElementById('mdlTa'); ta.focus(); ta.select();});
+document.getElementById('mdlClose').addEventListener('click',()=>{document.getElementById('mdl').hidden=true;});
+document.getElementById('mdl').addEventListener('click',e=>{ if(e.target.id==='mdl') e.target.hidden=true; });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.getElementById('mdl').hidden=true; });
+async function copyText(text,ok){
+  if(legacyCopy(text)){ flash(ok||'Tersalin'); return; }
+  try{ await navigator.clipboard.writeText(text); flash(ok||'Tersalin'); return; }catch(e){}
+  showManual(text); flash('Salin manual');
+}
+function copy(){
+  const text=cur();
+  if(!text){ flash('Belum ada prompt'); return; }
+  copyText(text,tab==='halaman'?'Semua prompt tersalin':'Tersalin');
+}
+document.getElementById('copy').addEventListener('click',copy);
+document.getElementById('reset').addEventListener('click',()=>{
+  Q.forEach(q=>S[q.id]={i:null,text:''}); P.o=0; P.s=0; P.b=1; openPg.clear(); pkQ.value=''; pkRender(); syncDom(); update(); window.scrollTo({top:0});
+});
+
+load(); syncDom(); update();
+
+/* ---------- video tutorial melayang ---------- */
+(function(){
+  const VID_ID='X1Evyq09dBM';
+  const st=document.getElementById('vidOpen'), win=document.getElementById('vidWin'), fr=document.getElementById('vidFrame');
+  const bMin=document.getElementById('vidMin'), bMax=document.getElementById('vidMax'), bClose=document.getElementById('vidClose');
+  let size='normal';
+  function applySize(){
+    win.dataset.size=size;
+    bMin.setAttribute('aria-pressed',String(size==='min'));
+    bMax.setAttribute('aria-pressed',String(size==='max'));
+    bMin.title=bMin.ariaLabel=(size==='min'?'Kembalikan ukuran':'Perkecil');
+    bMax.title=bMax.ariaLabel=(size==='max'?'Kembalikan ukuran':'Perbesar');
+  }
+  const noEmbed=!/^https?:$/.test(location.protocol)||!!window.claude;
+  const msgEl=document.getElementById('vidMsg');
+  function open(){
+    size='normal'; applySize();
+    if(noEmbed){ fr.hidden=true; msgEl.hidden=false; }
+    else{ msgEl.hidden=true; fr.hidden=false; fr.src='https://www.youtube-nocookie.com/embed/'+VID_ID+'?autoplay=1&rel=0&playsinline=1'; }
+    win.hidden=false; st.hidden=true; bClose.focus();
+  }
+  function close(){
+    fr.removeAttribute('src');
+    win.hidden=true; st.hidden=false; st.focus();
+  }
+  st.addEventListener('click',open);
+  bClose.addEventListener('click',close);
+  bMin.addEventListener('click',()=>{size=(size==='min')?'normal':'min';applySize();});
+  bMax.addEventListener('click',()=>{size=(size==='max')?'normal':'max';applySize();});
+  win.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+})();
+</script>
+</body>
+</html>
